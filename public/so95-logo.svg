@@ -7,13 +7,13 @@
     </linearGradient>
   </defs>
   <g fill="none" stroke="url(#so95-gold)" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter">
-    <!-- S -->
-    <polyline points="42,14 14,14 10,18 10,27 40,31 44,35 44,40 39,45 10,45" />
-    <!-- O -->
-    <rect x="57" y="14" width="33" height="31" rx="2" />
-    <!-- 9 -->
-    <polyline points="43,72 11,72 11,55 43,55 43,86 13,86" />
-    <!-- 5 -->
-    <polyline points="90,55 58,55 58,70 90,70 90,86 58,86" />
+    <!-- S: pure 90-degree sharp architectural corners -->
+    <polyline points="43,14 10,14 10,29.5 43,29.5 43,45 10,45" />
+    <!-- O: sharp square -->
+    <rect x="57" y="14" width="33" height="31" rx="0" />
+    <!-- 9: sharp square loop + vertical drop -->
+    <polyline points="43,72 10,72 10,55 43,55 43,86 10,86" />
+    <!-- 5: sharp flat top + square lower hook -->
+    <polyline points="90,55 57,55 57,70.5 90,70.5 90,86 57,86" />
   </g>
 </svg>
