@@ -1,1 +1,60 @@
-{"name":"Nguyen Thai Son — Software Engineer","short_name":"SO95 — Software Engineer","description":"Software Engineer & Creative Developer","start_url":"/","display":"standalone","background_color":"#0f172a","theme_color":"#0f172a","lang":"en","scope":"/","icons":[{"src":"pwa-192x192.svg","sizes":"192x192","type":"image/svg+xml"},{"src":"pwa-512x512.svg","sizes":"512x512","type":"image/svg+xml"}]}
+{
+  "id": "/",
+  "name": "isthaison — SO95 Workspace",
+  "short_name": "SO95",
+  "description": "Ứng dụng tổng hợp dự án mã nguồn mở, công cụ web, Đếm Ngược Tết và Trang cưới của Nguyễn Thái Sơn (isthaison / SO95).",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "GoTV",
+      "short_name": "GoTV",
+      "description": "Bộ gõ tiếng Việt mã nguồn mở",
+      "url": "/gotv/"
+    },
+    {
+      "name": "Đếm Ngược Tết",
+      "short_name": "Tết",
+      "description": "Đếm ngược Tết Nguyên Đán tự động theo năm",
+      "url": "/tet/"
+    },
+    {
+      "name": "Wedding",
+      "short_name": "Wedding",
+      "description": "Trang cưới Thái Sơn & Khánh Trân",
+      "url": "/wedding/"
+    },
+    {
+      "name": "ASCII Art Studio",
+      "short_name": "ASCII",
+      "description": "Chuyển ảnh sang ASCII Art trên trình duyệt",
+      "url": "/Image-to-ASCII-Art-Converter.html"
+    }
+  ]
+}

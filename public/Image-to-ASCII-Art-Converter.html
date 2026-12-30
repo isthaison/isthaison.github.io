@@ -12,6 +12,11 @@
     <meta name="google-site-verification" content="Zm1ldHe60GlyouJXLIQQYUT3lsW5vAScvxssQ3YEPfw" />
     <link rel="canonical" href="https://isthaison.github.io/Image-to-ASCII-Art-Converter.html" />
     <link rel="icon" type="image/svg+xml" href="/so95-logo.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SO95" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:title" content="Image to ASCII Art Studio — isthaison" />
@@ -470,6 +475,9 @@
 
       el('demo-btn').addEventListener('click', loadDemo);
       loadDemo();
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
+      }
     </script>
   </body>
 </html>

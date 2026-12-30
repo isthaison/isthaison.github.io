@@ -1,13 +1,55 @@
-import type { ReactNode } from 'react'
-import { ExternalLink, Home, Keyboard, Sparkles, Heart, Image as ImageIcon } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Download, ExternalLink, Heart, Home, Image as ImageIcon, Keyboard, Sparkles } from 'lucide-react'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
 
 const NAV_ITEMS = [
   { label: 'Trang chủ', href: '/', icon: Home },
   { label: 'GoTV', href: '/gotv/', icon: Keyboard },
-  { label: 'Tết 2027', href: '/tet/', icon: Sparkles },
+  { label: 'Tết', href: '/tet/', icon: Sparkles },
   { label: 'Wedding', href: '/wedding/', icon: Heart },
   { label: 'ASCII Art', href: '/Image-to-ASCII-Art-Converter.html', icon: ImageIcon },
 ]
+
+function InstallAppButton() {
+  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
+
+  useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault()
+      setDeferred(e as BeforeInstallPromptEvent)
+    }
+    const onInstalled = () => setDeferred(null)
+    window.addEventListener('beforeinstallprompt', onPrompt)
+    window.addEventListener('appinstalled', onInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt)
+      window.removeEventListener('appinstalled', onInstalled)
+    }
+  }, [])
+
+  if (!deferred) return null
+
+  const handleInstall = async () => {
+    await deferred.prompt()
+    await deferred.userChoice
+    setDeferred(null)
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleInstall}
+      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
+    >
+      <Download className="h-3.5 w-3.5" />
+      Cài App
+    </button>
+  )
+}
 
 interface SiteShellProps {
   activePath: string
@@ -23,11 +65,7 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
             href="/"
             className="flex items-center gap-2.5 font-semibold tracking-tight text-white hover:text-brand-soft transition-colors"
           >
-            <img
-              src="/so95-logo.svg"
-              alt="SO95"
-              className="h-7 w-7 object-contain"
-            />
+            <img src="/so95-logo.svg" alt="SO95" className="h-7 w-7 object-contain" />
             <span>isthaison</span>
           </a>
 
@@ -51,15 +89,18 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
             })}
           </nav>
 
-          <a
-            href="https://github.com/isthaison"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-brand/60 hover:text-white transition-colors"
-          >
-            GitHub
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="flex items-center gap-2">
+            <InstallAppButton />
+            <a
+              href="https://github.com/isthaison"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-brand/60 hover:text-white transition-colors"
+            >
+              GitHub
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </header>
 
