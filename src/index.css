@@ -2,13 +2,13 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-canvas: #09090b;
-  --color-surface: #111118;
-  --color-surface-hover: #171722;
-  --color-border-subtle: #222230;
+  --color-canvas: #07070a;
+  --color-surface: #101018;
+  --color-surface-hover: #171724;
+  --color-border-subtle: #222232;
   --color-brand: #6366f1;
   --color-brand-soft: #818cf8;
-  --color-accent: #a855f7;
+  --color-accent: #e7c98f;
 }
 
 @layer base {
@@ -17,12 +17,48 @@
     background-color: var(--color-canvas);
     color: #f4f4f5;
     font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: hidden;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent),
+      radial-gradient(ellipse 85% 55% at 50% -15%, rgba(99, 102, 241, 0.2), transparent),
+      radial-gradient(ellipse 65% 45% at 85% 25%, rgba(231, 201, 143, 0.1), transparent),
+      radial-gradient(ellipse 60% 45% at 15% 75%, rgba(236, 72, 153, 0.08), transparent),
       var(--color-canvas);
   }
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.2; }
+  50% { transform: translateY(-28px) translateX(12px); opacity: 0.75; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow var(--duration, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
