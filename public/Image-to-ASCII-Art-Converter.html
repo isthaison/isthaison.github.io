@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image to ASCII Art Converter — isthaison</title>
+    <meta name="description" content="Chuyển đổi hình ảnh sang ký tự ASCII Art trực tiếp trên trình duyệt, miễn phí và bảo mật (không tải ảnh lên máy chủ)." />
+    <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="Zm1ldHe60GlyouJXLIQQYUT3lsW5vAScvxssQ3YEPfw" />
+    <link rel="canonical" href="https://isthaison.github.io/Image-to-ASCII-Art-Converter.html" />
+    <link rel="icon" type="image/jpeg" href="/20221127213725_IMG_0313.JPG" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Image to ASCII Art Converter — isthaison" />
+    <meta property="og:description" content="Chuyển đổi hình ảnh sang ký tự ASCII Art trực tiếp trên trình duyệt." />
+    <meta property="og:url" content="https://isthaison.github.io/Image-to-ASCII-Art-Converter.html" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Image to ASCII Art Converter",
+        "url": "https://isthaison.github.io/Image-to-ASCII-Art-Converter.html",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "isthaison Workspace",
+          "url": "https://isthaison.github.io/"
+        }
+      }
+    </script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        color: #f4f4f5;
+        background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent), #09090b;
+      }
+      header {
+        position: sticky; top: 0; z-index: 50;
+        border-bottom: 1px solid rgba(34, 34, 48, 0.8);
+        background: rgba(9, 9, 11, 0.8);
+        backdrop-filter: blur(16px);
+      }
+      .bar {
+        max-width: 1152px; margin: 0 auto; padding: 14px 20px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .brand {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+      }
+      .brand img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; border: 1px solid rgba(99,102,241,0.6); }
+      nav a {
+        color: #a1a1aa; text-decoration: none; font-size: 14px; font-weight: 500;
+        padding: 6px 12px; border-radius: 8px; transition: all 0.15s;
+      }
+      nav a:hover { color: #fff; background: #171722; }
+      nav a.active { color: #a5b4fc; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+      main { flex: 1; max-width: 1152px; width: 100%; margin: 0 auto; padding: 48px 20px; }
+      .card {
+        background: #111118; border: 1px solid #222230; border-radius: 16px; padding: 28px;
+      }
+      h1 {
+        font-size: 2rem; font-weight: 700; margin-bottom: 8px;
+        background: linear-gradient(to right, #a5b4fc, #c4b5fd, #d8b4fe);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      .sub { color: #a1a1aa; font-size: 14px; margin-bottom: 24px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; }
+      input[type="file"] { display: none; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 18px; border-radius: 10px; border: 1px solid #222230;
+        background: #6366f1; color: #fff; font-size: 14px; font-weight: 500; cursor: pointer;
+        transition: background 0.15s;
+      }
+      .btn:hover { background: #4f46e5; }
+      .btn.secondary { background: #171722; color: #e4e4e7; }
+      .btn.secondary:hover { border-color: #6366f1; }
+      .preview-grid { display: grid; gap: 20px; }
+      #image-preview { max-width: 320px; max-height: 320px; border-radius: 12px; border: 1px solid #222230; display: none; }
+      #ascii-image {
+        overflow: auto; padding: 16px; border-radius: 12px;
+        background: #09090b; border: 1px solid #222230;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 6px; line-height: 0.7; color: #e4e4e7; min-height: 120px;
+      }
+      footer {
+        border-top: 1px solid rgba(34, 34, 48, 0.8);
+        padding: 28px 20px; text-align: center; font-size: 12px; color: #71717a;
+      }
+      footer a { color: #a1a1aa; text-decoration: none; margin: 0 10px; }
+      footer a:hover { color: #fff; }
+      @media (max-width: 720px) { nav { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="/">
+          <img src="/20221127213725_IMG_0313.JPG" alt="isthaison" />
+          <span>isthaison</span>
+        </a>
+        <nav aria-label="Điều hướng chính">
+          <a href="/">Trang chủ</a>
+          <a href="/gotv/">GoTV</a>
+          <a href="/tet/">Tết 2027</a>
+          <a href="/wedding/">Wedding</a>
+          <a href="/Image-to-ASCII-Art-Converter.html" class="active">ASCII Art</a>
+        </nav>
+        <a href="https://github.com/isthaison" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7;font-size:12px;text-decoration:none;border:1px solid #222230;background:#111118;padding:6px 12px;border-radius:8px;">GitHub</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <h1>Image to ASCII Art</h1>
+        <p class="sub">Chuyển đổi hình ảnh sang ký tự ASCII trực tiếp trên trình duyệt — không gửi ảnh lên máy chủ.</p>
+        <div class="controls">
+          <label for="input-image" class="btn">Chọn hình ảnh</label>
+          <input type="file" id="input-image" accept="image/*" />
+          <button type="button" id="copy-btn" class="btn secondary">Sao chép ASCII</button>
+          <label style="font-size:13px;color:#a1a1aa;display:inline-flex;align-items:center;gap:8px;">
+            Độ rộng:
+            <input type="range" id="width-range" min="40" max="160" value="100" />
+            <span id="width-val">100</span>
+          </label>
+        </div>
+        <div class="preview-grid">
+          <img id="image-preview" alt="Xem trước ảnh đã chọn" />
+          <pre id="ascii-image">Chọn một hình ảnh để bắt đầu tạo ASCII Art...</pre>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div style="margin-bottom:8px;">
+        <a href="/">Trang chủ</a>
+        <a href="/gotv/">GoTV</a>
+        <a href="/tet/">Tết 2027</a>
+        <a href="/wedding/">Wedding</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <p>© 2026 Nguyễn Thái Sơn (isthaison / So95)</p>
+    </footer>
+
+    <script>
+      const inputImage = document.getElementById('input-image');
+      const imagePreview = document.getElementById('image-preview');
+      const asciiImage = document.getElementById('ascii-image');
+      const copyBtn = document.getElementById('copy-btn');
+      const widthRange = document.getElementById('width-range');
+      const widthVal = document.getElementById('width-val');
+      const chars = '@%#*+=-:. ';
+      let loadedImg = null;
+
+      function renderAscii() {
+        if (!loadedImg) return;
+        const targetW = Number(widthRange.value);
+        widthVal.textContent = String(targetW);
+        const ratio = loadedImg.naturalHeight / loadedImg.naturalWidth;
+        const targetH = Math.max(1, Math.round(targetW * ratio * 0.55));
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(loadedImg, 0, 0, targetW, targetH);
+        const data = ctx.getImageData(0, 0, targetW, targetH).data;
+        let out = '';
+        for (let y = 0; y < targetH; y++) {
+          for (let x = 0; x < targetW; x++) {
+            const i = (y * targetW + x) * 4;
+            const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+            out += chars[Math.floor(lum * (chars.length - 1))];
+          }
+          out += '\n';
+        }
+        asciiImage.textContent = out;
+      }
+
+      inputImage.addEventListener('change', () => {
+        const file = inputImage.files && inputImage.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          imagePreview.src = reader.result;
+          imagePreview.style.display = 'block';
+          const img = new Image();
+          img.onload = () => { loadedImg = img; renderAscii(); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      widthRange.addEventListener('input', renderAscii);
+      copyBtn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(asciiImage.textContent || '');
+        copyBtn.textContent = 'Đã sao chép!';
+        setTimeout(() => { copyBtn.textContent = 'Sao chép ASCII'; }, 1500);
+      });
+    </script>
+  </body>
+</html>
