@@ -1,37 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="SO95">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="SO95">
   <defs>
     <linearGradient id="so95-gold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="48%" stop-color="#e7c98f" />
+      <stop offset="50%" stop-color="#e7c98f" />
       <stop offset="100%" stop-color="#f5c6d6" />
     </linearGradient>
-    <radialGradient id="so95-bg" cx="50%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#181622" />
-      <stop offset="100%" stop-color="#07070a" />
-    </radialGradient>
   </defs>
-
-  <!-- Outer obsidian beveled seal -->
-  <rect x="4" y="4" width="112" height="112" rx="22" fill="url(#so95-bg)" stroke="url(#so95-gold)" stroke-width="2" />
-  <rect x="11" y="11" width="98" height="98" rx="16" fill="none" stroke="url(#so95-gold)" stroke-opacity="0.28" stroke-width="0.8" />
-
-  <!-- Corner architectural ticks -->
-  <path d="M18 28 V18 H28 M92 18 H102 V28 M102 92 V102 H92 M28 102 H18 V92" fill="none" stroke="url(#so95-gold)" stroke-opacity="0.55" stroke-width="1.2" />
-
-  <!-- Center hairline divider with diamond accent -->
-  <line x1="26" y1="60" x2="52" y2="60" stroke="url(#so95-gold)" stroke-opacity="0.5" stroke-width="1" />
-  <line x1="68" y1="60" x2="94" y2="60" stroke="url(#so95-gold)" stroke-opacity="0.5" stroke-width="1" />
-  <polygon points="60,55 65,60 60,65 55,60" fill="url(#so95-gold)" />
-
-  <!-- Stylized angular SO / 95 monogram -->
-  <g fill="none" stroke="url(#so95-gold)" stroke-width="6.2" stroke-linecap="square" stroke-linejoin="miter">
-    <!-- S: chamfered razor-sharp S -->
-    <polyline points="51,26 30,26 26,30 26,37 49,40 52,43 52,47 48,51 26,51" />
-    <!-- O: sharp architectural square ring -->
-    <rect x="66" y="26" width="26" height="25" rx="2" />
-    <!-- 9: angular upper loop + vertical drop -->
-    <polyline points="52,82 27,82 27,69 52,69 52,94 29,94" />
-    <!-- 5: flat sharp top bar + squared lower hook -->
-    <polyline points="92,69 67,69 67,81 92,81 92,94 67,94" />
+  <g fill="none" stroke="url(#so95-gold)" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- S -->
+    <polyline points="42,14 14,14 10,18 10,27 40,31 44,35 44,40 39,45 10,45" />
+    <!-- O -->
+    <rect x="57" y="14" width="33" height="31" rx="2" />
+    <!-- 9 -->
+    <polyline points="43,72 11,72 11,55 43,55 43,86 13,86" />
+    <!-- 5 -->
+    <polyline points="90,55 58,55 58,70 90,70 90,86 58,86" />
   </g>
 </svg>
