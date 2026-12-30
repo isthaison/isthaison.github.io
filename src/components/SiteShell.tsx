@@ -24,9 +24,9 @@ export function SiteShell({ activePath, children }: SiteShellProps) {
             className="flex items-center gap-2.5 font-semibold tracking-tight text-white hover:text-brand-soft transition-colors"
           >
             <img
-              src="/20221127213725_IMG_0313.JPG"
-              alt="isthaison"
-              className="h-7 w-7 rounded-full object-cover ring-1 ring-brand/60"
+              src="/so95-logo.svg"
+              alt="SO95"
+              className="h-7 w-7 object-contain"
             />
             <span>isthaison</span>
           </a>
