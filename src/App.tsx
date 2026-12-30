@@ -13,6 +13,7 @@ interface ProjectItem {
   extraLink?: { label: string; href: string }
   icon: typeof Keyboard
   accent: string
+  image: string
 }
 
 const PROJECTS: ProjectItem[] = [
@@ -27,6 +28,7 @@ const PROJECTS: ProjectItem[] = [
     extraLink: { label: 'Homebrew', href: 'https://github.com/isthaison/homebrew-gotv' },
     icon: Keyboard,
     accent: 'from-indigo-500/20 to-violet-500/10 text-indigo-300',
+    image: '/previews/gotv.webp',
   },
   {
     title: 'Đếm Ngược Tết',
@@ -38,6 +40,7 @@ const PROJECTS: ProjectItem[] = [
     github: 'https://github.com/isthaison/tet',
     icon: Sparkles,
     accent: 'from-amber-500/20 to-rose-500/10 text-amber-300',
+    image: '/previews/tet.webp',
   },
   {
     title: 'Image to ASCII Art',
@@ -48,6 +51,7 @@ const PROJECTS: ProjectItem[] = [
     href: '/Image-to-ASCII-Art-Converter.html',
     icon: ImageIcon,
     accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-300',
+    image: '/previews/ascii.webp',
   },
   {
     title: 'Wedding Page',
@@ -59,6 +63,7 @@ const PROJECTS: ProjectItem[] = [
     github: 'https://github.com/isthaison/wedding',
     icon: Heart,
     accent: 'from-pink-500/20 to-purple-500/10 text-pink-300',
+    image: '/previews/wedding.webp',
   },
 ]
 
@@ -106,49 +111,60 @@ function TiltCard({ children, className = '' }: { children: ReactNode; className
 function ProjectCard({ project }: { project: ProjectItem }) {
   const Icon = project.icon
   return (
-    <TiltCard className="flex flex-col rounded-2xl border border-border-subtle bg-surface/85 p-5 backdrop-blur-xl transition-colors hover:border-accent/45 hover:bg-surface-hover sm:p-6">
-      <div className="mb-4 flex items-center justify-between gap-3">
+    <TiltCard className="flex flex-col rounded-2xl border border-border-subtle bg-surface/85 backdrop-blur-xl transition-colors hover:border-accent/45 hover:bg-surface-hover">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-canvas">
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent" />
+        <div className="absolute top-3 right-3">
+          <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200 backdrop-blur-md">
+            {project.tag}
+          </span>
+        </div>
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ring-1 ring-white/10 ${project.accent}`}
+          className={`absolute bottom-3 left-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ring-1 ring-white/15 backdrop-blur-md ${project.accent}`}
         >
           <Icon className="h-5 w-5" />
         </div>
-        <span className="rounded-full border border-border-subtle bg-canvas/80 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
-          {project.tag}
-        </span>
       </div>
 
-      <h3 className="mb-2 text-lg font-semibold text-white">{project.title}</h3>
-      <p className="mb-6 flex-1 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+      <div className="flex flex-1 flex-col p-5 pt-4 sm:p-6 sm:pt-4">
+        <h3 className="mb-2 text-lg font-semibold text-white">{project.title}</h3>
+        <p className="mb-5 flex-1 text-sm leading-relaxed text-zinc-400">{project.description}</p>
 
-      <div className="relative z-10 flex flex-wrap items-center gap-3 pt-1">
-        <a
-          href={project.href}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
-        >
-          Mở trang
-          <ArrowUpRight className="h-3.5 w-3.5" />
-        </a>
-        {project.github && (
+        <div className="relative z-10 flex flex-wrap items-center gap-3 pt-1">
           <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+            href={project.href}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
           >
-            GitHub
+            Mở trang
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-        )}
-        {project.extraLink && (
-          <a
-            href={project.extraLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
-          >
-            {project.extraLink.label}
-          </a>
-        )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+          )}
+          {project.extraLink && (
+            <a
+              href={project.extraLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+            >
+              {project.extraLink.label}
+            </a>
+          )}
+        </div>
       </div>
     </TiltCard>
   )
