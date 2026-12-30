@@ -1,5 +1,7 @@
 node_modules/
+build/
+.env
 .DS_Store
 Thumbs.db
-tet/
-wedding/
+*.tmp
+*.log

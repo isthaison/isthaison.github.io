@@ -1,0 +1,16 @@
+[submodule "projects/tet"]
+	path = projects/tet
+	url = https://github.com/isthaison/tet.git
+	branch = main
+[submodule "projects/wedding"]
+	path = projects/wedding
+	url = https://github.com/isthaison/wedding.git
+	branch = main
+[submodule "projects/gotv"]
+	path = projects/gotv
+	url = https://github.com/isthaison/gotv.git
+	branch = main
+[submodule "projects/homebrew-gotv"]
+	path = projects/homebrew-gotv
+	url = https://github.com/isthaison/homebrew-gotv.git
+	branch = main
