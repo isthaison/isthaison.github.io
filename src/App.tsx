@@ -1,14 +1,12 @@
 import {
   ArrowUpRight,
-  Code2,
-  FolderGit2,
-  Globe,
   Heart,
   Image as ImageIcon,
   Keyboard,
   Sparkles,
 } from 'lucide-react'
 import { SiteShell } from './components/SiteShell'
+import { SOCIAL_LINKS, SocialIcon } from './components/SocialIcons'
 
 interface ProjectItem {
   title: string
@@ -67,12 +65,6 @@ const PROJECTS: ProjectItem[] = [
     icon: Heart,
     accent: 'from-pink-500/20 to-purple-500/10 text-pink-300',
   },
-]
-
-const SOCIALS = [
-  { label: 'GitHub', href: 'https://github.com/isthaison', icon: FolderGit2 },
-  { label: 'Workspace', href: 'https://github.com/isthaison/isthaison.github.io', icon: Code2 },
-  { label: 'Website', href: 'https://isthaison.github.io/', icon: Globe },
 ]
 
 function ProjectCard({ project }: { project: ProjectItem }) {
@@ -155,16 +147,17 @@ export function App() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {SOCIALS.map(({ label, href, icon: Icon }) => (
+          {SOCIAL_LINKS.map(({ label, href, icon }) => (
             <a
               key={label}
               href={href}
-              target={href.startsWith('https://isthaison.github.io') ? undefined : '_blank'}
-              rel={href.startsWith('https://isthaison.github.io') ? undefined : 'noopener noreferrer'}
-              className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-brand/60 hover:bg-surface-hover hover:text-white"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={label}
+              aria-label={label}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-subtle bg-surface text-zinc-200 transition-all hover:-translate-y-0.5 hover:border-brand/70 hover:bg-brand/15 hover:text-white hover:shadow-[0_6px_20px_rgba(99,102,241,0.3)]"
             >
-              <Icon className="h-4 w-4" />
-              {label}
+              <SocialIcon name={icon} />
             </a>
           ))}
         </div>
