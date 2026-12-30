@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isthaison.github.io/sitemap.xml
