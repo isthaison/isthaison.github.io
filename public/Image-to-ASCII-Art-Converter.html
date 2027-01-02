@@ -552,41 +552,109 @@
       copyBtn.addEventListener('click', () => doCopy(copyBtn, 'Sao chép ASCII Text'));
       copyBtnMobile.addEventListener('click', () => doCopy(copyBtnMobile, 'Copy'));
 
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          a.remove();
+          URL.revokeObjectURL(url);
+        }, 1500);
+      }
+
       el('dl-txt-btn').addEventListener('click', () => {
         if (!lastPlainText) return;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([lastPlainText], { type: 'text/plain;charset=utf-8' }));
-        a.download = 'isthaison-ascii.txt';
-        a.click();
+        const btn = el('dl-txt-btn');
+        triggerDownload(
+          new Blob([lastPlainText], { type: 'text/plain;charset=utf-8' }),
+          'isthaison-ascii.txt'
+        );
+        btn.textContent = 'Đã tải!';
+        setTimeout(() => { btn.textContent = 'Tải .TXT'; }, 1400);
       });
 
       el('dl-png-btn').addEventListener('click', () => {
         if (!lastGrid.length) return;
-        const f = 12;
-        const cw = 7.4;
-        const ch = 12;
+        const btn = el('dl-png-btn');
+        const origLabel = 'Tải .PNG';
+        btn.textContent = 'Đang xuất...';
+
         const rows = lastGrid.length;
         const cols = lastGrid[0].length;
+        // Scale down cell size if grid is huge so mobile browsers don't hit max canvas limits
+        const maxDim = 3200;
+        const baseCw = 7.4;
+        const baseCh = 12;
+        const scale = Math.min(1, maxDim / Math.max(cols * baseCw + 32, rows * baseCh + 32));
+        const cw = baseCw * scale;
+        const ch = baseCh * scale;
+        const f = Math.max(6, Math.round(12 * scale));
+
         const canvas = document.createElement('canvas');
-        canvas.width = Math.ceil(cols * cw + 32);
-        canvas.height = Math.ceil(rows * ch + 32);
+        canvas.width = Math.max(1, Math.ceil(cols * cw + 32 * scale));
+        canvas.height = Math.max(1, Math.ceil(rows * ch + 32 * scale));
         const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          btn.textContent = 'Lỗi canvas';
+          setTimeout(() => { btn.textContent = origLabel; }, 1600);
+          return;
+        }
         ctx.fillStyle = '#050507';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.font = `${f}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.font = `${f}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
         ctx.textBaseline = 'top';
+        const pad = 16 * scale;
         for (let y = 0; y < rows; y++) {
           for (let x = 0; x < cols; x++) {
             const cell = lastGrid[y][x];
             if (cell.ch === ' ') continue;
             ctx.fillStyle = cell.color;
-            ctx.fillText(cell.ch, 16 + x * cw, 16 + y * ch);
+            ctx.fillText(cell.ch, pad + x * cw, pad + y * ch);
           }
         }
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = 'isthaison-ascii.png';
-        a.click();
+
+        const finish = async (blob) => {
+          if (!blob) {
+            btn.textContent = 'Lỗi xuất';
+            setTimeout(() => { btn.textContent = origLabel; }, 1600);
+            return;
+          }
+          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+          if (isMobile && navigator.share && navigator.canShare) {
+            try {
+              const file = new File([blob], 'isthaison-ascii.png', { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: 'isthaison ASCII Art' });
+                btn.textContent = 'Đã chia sẻ!';
+                setTimeout(() => { btn.textContent = origLabel; }, 1400);
+                return;
+              }
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                btn.textContent = origLabel;
+                return;
+              }
+            }
+          }
+          triggerDownload(blob, 'isthaison-ascii.png');
+          btn.textContent = 'Đã tải!';
+          setTimeout(() => { btn.textContent = origLabel; }, 1400);
+        };
+
+        if (canvas.toBlob) {
+          canvas.toBlob(finish, 'image/png');
+        } else {
+          const dataUrl = canvas.toDataURL('image/png');
+          const bin = atob(dataUrl.split(',')[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          finish(new Blob([arr], { type: 'image/png' }));
+        }
       });
 
       el('demo-btn').addEventListener('click', loadDemo);
