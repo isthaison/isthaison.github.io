@@ -2,7 +2,7 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Image to ASCII Art Studio — isthaison</title>
     <meta
       name="description"
@@ -39,16 +39,17 @@
     </script>
     <style>
       :root {
-        --canvas: #09090b;
-        --surface: #111118;
-        --surface-2: #171722;
-        --border: #222230;
+        --canvas: #07070a;
+        --surface: #101018;
+        --surface-2: #171724;
+        --border: #222232;
         --brand: #6366f1;
         --brand-soft: #818cf8;
         --text: #f4f4f5;
         --muted: #a1a1aa;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+      html, body { overflow-x: hidden; }
       body {
         min-height: 100vh;
         display: flex;
@@ -61,105 +62,167 @@
       }
       header {
         position: sticky; top: 0; z-index: 50;
-        border-bottom: 1px solid rgba(34, 34, 48, 0.8);
-        background: rgba(9, 9, 11, 0.82);
+        border-bottom: 1px solid rgba(34, 34, 48, 0.85);
+        background: rgba(7, 7, 10, 0.86);
         backdrop-filter: blur(16px);
       }
       .bar {
-        max-width: 1180px; margin: 0 auto; padding: 14px 20px;
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        max-width: 1180px; margin: 0 auto; padding: 12px 16px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
       }
       .brand {
         display: inline-flex; align-items: center; gap: 10px;
         color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
       }
       .brand img { width: 28px; height: 28px; object-fit: contain; }
-      nav a {
+      nav.desktop-nav { display: flex; align-items: center; gap: 4px; }
+      nav.desktop-nav a {
         color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500;
         padding: 6px 12px; border-radius: 8px; transition: all 0.15s;
       }
-      nav a:hover { color: #fff; background: var(--surface-2); }
-      nav a.active { color: #a5b4fc; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
-      main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 36px 20px 56px; }
-      .hero { margin-bottom: 24px; }
+      nav.desktop-nav a:hover { color: #fff; background: var(--surface-2); }
+      nav.desktop-nav a.active { color: #a5b4fc; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); }
+
+      main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 24px 16px 40px; }
+      .hero { margin-bottom: 18px; }
       .badge {
         display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
         color: #a5b4fc; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3);
-        padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; text-transform: uppercase;
+        padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase;
       }
       h1 {
-        font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; margin-bottom: 6px;
+        font-size: clamp(1.55rem, 4.5vw, 2.4rem); font-weight: 700; margin-bottom: 6px;
         background: linear-gradient(to right, #c7d2fe, #e9d5ff, #fbcfe8);
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       }
-      .sub { color: var(--muted); font-size: 14px; }
-      .layout { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
-      @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { display: none; } }
-      .panel {
-        background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      .sub { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+      .mobile-quickbar {
+        display: none;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
       }
+
+      .layout { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+        min-width: 0;
+      }
+      .viewer-panel { min-width: 0; }
+
       .dropzone {
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-        border: 1.5px dashed #32324a; border-radius: 14px; padding: 22px 14px; text-align: center;
-        cursor: pointer; background: rgba(9,9,11,0.55); transition: all 0.2s; margin-bottom: 16px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+        border: 1.5px dashed #32324a; border-radius: 14px; padding: 20px 14px; text-align: center;
+        cursor: pointer; background: rgba(9,9,11,0.55); transition: all 0.2s; margin-bottom: 14px;
+        min-height: 88px;
       }
       .dropzone:hover, .dropzone.drag { border-color: var(--brand); background: rgba(99,102,241,0.08); }
-      .dropzone strong { font-size: 13px; color: #fff; }
-      .dropzone span { font-size: 11px; color: var(--muted); }
+      .dropzone strong { font-size: 13.5px; color: #fff; }
+      .dropzone span { font-size: 11.5px; color: var(--muted); }
       input[type="file"] { display: none; }
       #image-preview {
         width: 100%; max-height: 160px; object-fit: contain; border-radius: 10px;
-        border: 1px solid var(--border); background: #07070a; margin-bottom: 16px; display: none;
+        border: 1px solid var(--border); background: #07070a; margin-bottom: 14px; display: none;
       }
       .field { margin-bottom: 14px; }
       .field label {
-        display: flex; justify-content: space-between; font-size: 12px; color: #d4d4d8;
+        display: flex; justify-content: space-between; font-size: 12.5px; color: #d4d4d8;
         font-weight: 500; margin-bottom: 6px;
       }
       .field label span { color: var(--brand-soft); font-variant-numeric: tabular-nums; }
       select, input[type="range"] { width: 100%; }
       select {
+        min-height: 44px;
         background: #0b0b12; color: #fff; border: 1px solid var(--border);
-        border-radius: 10px; padding: 8px 10px; font-size: 13px; outline: none;
+        border-radius: 10px; padding: 8px 12px; font-size: 14px; outline: none;
       }
       select:focus { border-color: var(--brand); }
-      input[type="range"] { accent-color: var(--brand); }
+      input[type="range"] { accent-color: var(--brand); height: 28px; cursor: pointer; }
       .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
       .toggle {
-        display: flex; align-items: center; gap: 8px; font-size: 12px; color: #e4e4e7;
+        min-height: 44px;
+        display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e4e4e7;
         background: #0b0b12; border: 1px solid var(--border); border-radius: 10px;
-        padding: 8px 10px; cursor: pointer; user-select: none;
+        padding: 8px 12px; cursor: pointer; user-select: none;
       }
-      .toggle input { accent-color: var(--brand); }
+      .toggle input { accent-color: var(--brand); width: 16px; height: 16px; }
       .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
       .btn {
+        min-height: 44px;
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-        background: var(--surface-2); color: #f4f4f5; font-size: 12px; font-weight: 600;
-        cursor: pointer; transition: all 0.15s;
+        padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--surface-2); color: #f4f4f5; font-size: 13px; font-weight: 600;
+        cursor: pointer; transition: all 0.15s; text-decoration: none;
       }
-      .btn:hover { border-color: var(--brand); color: #fff; }
+      .btn:hover, .btn:active { border-color: var(--brand); color: #fff; }
+      .btn.sm { min-height: 36px; padding: 6px 10px; font-size: 12px; }
       .btn.primary { grid-column: span 2; background: var(--brand); border-color: var(--brand); color: #fff; }
       .btn.primary:hover { background: #4f46e5; }
+      .btn.chip { background: #0b0b12; }
+
       .viewer-head {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-        gap: 10px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
+        gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--muted);
       }
       .viewer-wrap {
-        overflow: auto; max-height: 70vh; border-radius: 14px;
-        background: #050507; border: 1px solid var(--border); padding: 16px;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        max-height: 70vh;
+        border-radius: 14px;
+        background: #050507;
+        border: 1px solid var(--border);
+        padding: 12px;
+        display: flex;
+        justify-content: center;
       }
       #ascii-output {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 7px; line-height: 0.78; white-space: pre; color: #f4f4f5;
+        font-size: 7px; line-height: 0.82; white-space: pre; color: #f4f4f5;
         font-variant-ligatures: none;
+        display: inline-block;
       }
+
       footer {
         border-top: 1px solid rgba(34, 34, 48, 0.8);
-        padding: 28px 20px; text-align: center; font-size: 12px; color: #71717a;
+        padding: 28px 20px 96px;
+        text-align: center; font-size: 12px; color: #71717a;
       }
       footer a { color: var(--muted); text-decoration: none; margin: 0 10px; }
       footer a:hover { color: #fff; }
+
+      /* Mobile bottom app navigation bar matching SiteShell */
+      nav.mobile-nav {
+        display: none;
+        position: fixed; inset-x: 0; left: 0; right: 0; bottom: 0; z-index: 60;
+        border-top: 1px solid rgba(34, 34, 50, 0.9);
+        background: rgba(7, 7, 10, 0.92);
+        backdrop-filter: blur(20px);
+        padding: 8px 8px max(8px, env(safe-area-inset-bottom));
+      }
+      nav.mobile-nav .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+      nav.mobile-nav a {
+        min-height: 44px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        border-radius: 12px; text-decoration: none; color: #a1a1aa; font-size: 10px; font-weight: 500;
+      }
+      nav.mobile-nav a.active { background: rgba(99, 102, 241, 0.16); color: #a5b4fc; }
+      nav.mobile-nav svg { width: 17px; height: 17px; }
+
+      @media (min-width: 768px) {
+        footer { padding-bottom: 28px; }
+      }
+      @media (max-width: 900px) {
+        nav.desktop-nav { display: none; }
+        nav.mobile-nav { display: block; }
+        .mobile-quickbar { display: grid; }
+        .layout { grid-template-columns: 1fr; gap: 14px; }
+        .viewer-panel { order: 1; }
+        .controls-panel { order: 2; }
+        .viewer-wrap { max-height: 56vh; padding: 10px; justify-content: flex-start; }
+        main { padding: 18px 12px 32px; }
+        .panel { padding: 14px; border-radius: 16px; }
+      }
     </style>
   </head>
   <body>
@@ -169,14 +232,14 @@
           <img src="/so95-logo.svg" alt="SO95" />
           <span>isthaison</span>
         </a>
-        <nav aria-label="Điều hướng chính">
+        <nav class="desktop-nav" aria-label="Điều hướng chính">
           <a href="/">Trang chủ</a>
           <a href="/gotv/">GoTV</a>
           <a href="/tet/">Tết</a>
           <a href="/wedding/">Wedding</a>
           <a href="/Image-to-ASCII-Art-Converter.html" class="active">ASCII Art</a>
         </nav>
-        <a href="https://github.com/isthaison" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7;font-size:12px;text-decoration:none;border:1px solid #222230;background:#111118;padding:6px 12px;border-radius:8px;">GitHub</a>
+        <a href="https://github.com/isthaison" target="_blank" rel="noopener noreferrer" style="color:#e4e4e7;font-size:12px;text-decoration:none;border:1px solid #222230;background:#111118;padding:7px 12px;border-radius:8px;">GitHub</a>
       </div>
     </header>
 
@@ -184,11 +247,18 @@
       <div class="hero">
         <span class="badge">Client-Side Studio · Zero Upload</span>
         <h1>Image to ASCII Art Studio</h1>
-        <p class="sub">Kéo thả, chọn hoặc dán ảnh (Ctrl+V) để tạo ASCII Art đơn sắc hoặc đủ màu — hỗ trợ xuất TXT &amp; PNG sắc nét.</p>
+        <p class="sub">Chuyển ảnh sang ASCII Art đơn sắc hoặc đủ màu ngay trên trình duyệt — tự vừa màn hình điện thoại, xuất TXT &amp; PNG sắc nét.</p>
+      </div>
+
+      <!-- Mobile quick actions bar -->
+      <div class="mobile-quickbar">
+        <label for="input-image" class="btn chip">Chọn ảnh</label>
+        <button type="button" id="fit-btn-mobile" class="btn chip">Vừa màn</button>
+        <button type="button" id="copy-btn-mobile" class="btn" style="background:var(--brand);border-color:var(--brand);color:#fff;">Copy</button>
       </div>
 
       <div class="layout">
-        <aside class="panel">
+        <aside class="panel controls-panel">
           <label for="input-image" class="dropzone" id="dropzone">
             <strong>Kéo thả hoặc chọn ảnh</strong>
             <span>PNG, JPG, WebP · hoặc nhấn Ctrl+V để dán</span>
@@ -208,8 +278,8 @@
           </div>
 
           <div class="field">
-            <label>Độ rộng <span id="width-val">110</span> cols</label>
-            <input type="range" id="width-range" min="36" max="200" value="110" />
+            <label>Độ rộng <span id="width-val">84</span> cols</label>
+            <input type="range" id="width-range" min="32" max="200" value="84" />
           </div>
 
           <div class="field">
@@ -224,7 +294,7 @@
 
           <div class="field">
             <label>Cỡ chữ <span id="font-val">7</span>px</label>
-            <input type="range" id="font-range" min="4" max="14" value="7" />
+            <input type="range" id="font-range" min="3" max="14" value="7" step="0.5" />
           </div>
 
           <div class="toggles">
@@ -240,12 +310,12 @@
           </div>
         </aside>
 
-        <section class="panel">
+        <section class="panel viewer-panel">
           <div class="viewer-head">
-            <span id="stats">Sẵn sàng · Kéo thả ảnh hoặc nhấn “Thử ảnh mẫu SO95”</span>
-            <span style="font-variant-numeric:tabular-nums;">100% trình duyệt</span>
+            <span id="stats">Sẵn sàng</span>
+            <button type="button" id="fit-btn" class="btn sm">Vừa khung</button>
           </div>
-          <div class="viewer-wrap">
+          <div class="viewer-wrap" id="viewer-wrap">
             <pre id="ascii-output"></pre>
           </div>
         </section>
@@ -263,6 +333,31 @@
       <p>© 2026 Nguyễn Thái Sơn (isthaison / So95)</p>
     </footer>
 
+    <nav class="mobile-nav" aria-label="Điều hướng di động">
+      <div class="grid">
+        <a href="/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="/gotv/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          <span>GoTV</span>
+        </a>
+        <a href="/tet/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span>Tết</span>
+        </a>
+        <a href="/wedding/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>
+          <span>Wedding</span>
+        </a>
+        <a href="/Image-to-ASCII-Art-Converter.html" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>ASCII</span>
+        </a>
+      </div>
+    </nav>
+
     <script>
       const RAMPS = {
         classic: '@%#*+=-:. ',
@@ -277,6 +372,7 @@
       const dropzone = el('dropzone');
       const preview = el('image-preview');
       const output = el('ascii-output');
+      const viewerWrap = el('viewer-wrap');
       const stats = el('stats');
       const rampSelect = el('ramp-select');
       const widthRange = el('width-range');
@@ -286,16 +382,32 @@
       const invertToggle = el('invert-toggle');
       const colorToggle = el('color-toggle');
       const copyBtn = el('copy-btn');
+      const copyBtnMobile = el('copy-btn-mobile');
 
       let loadedImg = null;
       let lastPlainText = '';
       let lastGrid = [];
+
+      // Choose a comfortable initial width for mobile screens
+      if (window.innerWidth <= 600) {
+        widthRange.value = '68';
+      }
 
       function escHtml(c) {
         if (c === '<') return '&lt;';
         if (c === '>') return '&gt;';
         if (c === '&') return '&amp;';
         return c;
+      }
+
+      function fitToContainer() {
+        const w = Number(widthRange.value);
+        const avail = Math.max(200, viewerWrap.clientWidth - 28);
+        // Approximate monospace char width ratio (~0.6em)
+        const ideal = Math.max(3, Math.min(14, Math.floor((avail / (w * 0.61)) * 2) / 2));
+        fontRange.value = String(ideal);
+        el('font-val').textContent = String(ideal);
+        output.style.fontSize = ideal + 'px';
       }
 
       function render() {
@@ -312,7 +424,7 @@
         el('brightness-val').textContent = String(brightness);
         el('font-val').textContent = String(fontSize);
         output.style.fontSize = fontSize + 'px';
-        output.style.lineHeight = rampSelect.value === 'blocks' ? '0.9' : '0.78';
+        output.style.lineHeight = rampSelect.value === 'blocks' ? '0.92' : '0.82';
 
         if (!loadedImg) return;
 
@@ -369,7 +481,7 @@
           preview.src = reader.result;
           preview.style.display = 'block';
           const img = new Image();
-          img.onload = () => { loadedImg = img; render(); };
+          img.onload = () => { loadedImg = img; render(); fitToContainer(); };
           img.src = reader.result;
         };
         reader.readAsDataURL(file);
@@ -408,8 +520,15 @@
         preview.src = url;
         preview.style.display = 'block';
         const img = new Image();
-        img.onload = () => { loadedImg = img; render(); };
+        img.onload = () => { loadedImg = img; render(); fitToContainer(); };
         img.src = url;
+      }
+
+      async function doCopy(btn, label) {
+        if (!lastPlainText) return;
+        await navigator.clipboard.writeText(lastPlainText);
+        btn.textContent = 'Đã chép!';
+        setTimeout(() => { btn.textContent = label; }, 1400);
       }
 
       inputImage.addEventListener('change', () => loadFile(inputImage.files && inputImage.files[0]));
@@ -428,13 +547,10 @@
       [rampSelect, widthRange, contrastRange, brightnessRange, fontRange, invertToggle, colorToggle].forEach((c) =>
         c.addEventListener('input', render)
       );
-
-      copyBtn.addEventListener('click', async () => {
-        if (!lastPlainText) return;
-        await navigator.clipboard.writeText(lastPlainText);
-        copyBtn.textContent = 'Đã sao chép!';
-        setTimeout(() => { copyBtn.textContent = 'Sao chép ASCII Text'; }, 1500);
-      });
+      el('fit-btn').addEventListener('click', fitToContainer);
+      el('fit-btn-mobile').addEventListener('click', fitToContainer);
+      copyBtn.addEventListener('click', () => doCopy(copyBtn, 'Sao chép ASCII Text'));
+      copyBtnMobile.addEventListener('click', () => doCopy(copyBtnMobile, 'Copy'));
 
       el('dl-txt-btn').addEventListener('click', () => {
         if (!lastPlainText) return;
@@ -475,6 +591,7 @@
 
       el('demo-btn').addEventListener('click', loadDemo);
       loadDemo();
+
       if ('serviceWorker' in navigator) {
         let refreshed = false;
         navigator.serviceWorker.addEventListener('controllerchange', () => {
